@@ -743,7 +743,7 @@ projects.forEach((p,i)=>{
   const preview = document.createElement('div');
   preview.className = 'poster-set';
   preview.style.top = (folderTop(i) - 126) + 'px';
-  preview.innerHTML = p.imgs.map((src,j)=>`<img class="poster" src="${src}" alt="${p.title} poster ${j+1}">`).join('');
+  preview.innerHTML = p.imgs.map((src,j)=>`<img class="poster" src="${src}" alt="${p.title} poster ${j+1}" loading="lazy" decoding="async">`).join('');
   previewLayer.appendChild(preview);
   previews.push(preview);
 
@@ -843,7 +843,7 @@ function openProjectDetail(index){
   detailZh.textContent = p.zh;
   detailEn.textContent = p.en;
   detailImageStack.innerHTML = p.images.map((src, idx) => `
-    <img class="detail-image" src="${src}" alt="${p.cn} project portfolio section ${idx + 1}">
+    <img class="detail-image" src="${src}" alt="${p.cn} project portfolio section ${idx + 1}" loading="lazy" decoding="async">
   `).join('');
 
   detailMeta.innerHTML = p.meta.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
